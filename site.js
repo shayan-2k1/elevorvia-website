@@ -32,10 +32,10 @@ function view(trade,route,i){
  const priced=seen.some(x=>x.lane===1),booked=s.lane>1;
  const lines=seen.flatMap(x=>x.chat.map(c=>[x.when.split(',')[0].slice(0,3),...c])).slice(-4);
  const box=(l,on)=>`<li${on?' class="on"':''}>${l}</li>`;
- return `<div class="ticket"><div class="thead"><b>Work order</b><span>No. 0417</span></div>
+ return `<div class="ticket"><div class="thead"><b>Work order</b>${booked?`<i class="stamp">${s.lane>2?"Done":"Booked"}</i>`:"<span>No. 0417</span>"}</div>
 <dl><div><dt>Customer</dt><dd>Sarah M.</dd></div><div><dt>Job</dt><dd>${t.job}</dd></div><div><dt>Price</dt><dd>${priced?t.price:route==='booking'?'On site':''}</dd></div><div><dt>Appointment</dt><dd>${booked?'Fri, 10 AM':''}</dd></div></dl>
 <ul class="boxes" aria-label="Stage">${box('New',1)}${box('Quoted',priced)}${box('Booked',booked)}${box('Done',s.lane>2)}</ul>
-<ol class="lines" aria-label="Latest messages">${lines.map(([d,k,a,b])=>`<li><span>${d}</span><p>${b||a}<small>${WHO[k]}</small></p></li>`).join('')}</ol>${booked?`<i class="stamp" aria-hidden="true">${s.lane>2?'Done':'Booked'}</i>`:''}</div>`;
+<ol class="lines" aria-label="Latest messages">${lines.map(([d,k,a,b])=>`<li><span>${d}</span><p>${b||a}<small>${WHO[k]}</small></p></li>`).join('')}</ol></div>`;
 }
 // --- browser
 {

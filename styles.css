@@ -135,8 +135,8 @@ h1,h2{letter-spacing:-.025em}h2{font-size:var(--h2)}
 .lines span{font-weight:700}
 .lines p{color:var(--pen);font-weight:600}
 .lines small{display:block;color:#8a4452;font-size:13px;font-weight:500}
-.stamp{position:absolute;right:26px;top:150px;font:400 28px/1 var(--head);padding:9px 14px;border:4px solid #b30f2b;color:#b30f2b;transform:rotate(-9deg);background:#ffffffd9;animation:hit .22s ease-out}
-@keyframes hit{from{transform:rotate(-9deg) scale(1.7);opacity:0}}
+.thead{min-height:41px}.stamp{font:400 22px/1 var(--head);padding:6px 12px;border:3px solid;margin:-10px 4px 2px;transform:rotate(-5deg);animation:hit .22s ease-out}
+@keyframes hit{from{transform:rotate(-5deg) scale(1.7);opacity:0}}
 .log{min-height:54px}
 .tell{display:grid;gap:14px}
 .bill{display:grid;grid-template-columns:1fr 2fr;gap:36px 6%;align-items:start}
@@ -158,6 +158,6 @@ h1,h2{letter-spacing:-.025em}h2{font-size:var(--h2)}
 .asks{display:grid;grid-template-columns:1fr 1.7fr;gap:28px 6%}
 .rules dt{color:var(--hi)}
 @media(max-width:900px){.open,.bill,.asks{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:2px solid var(--ink)}.open .pitch p{font-size:17px;margin:16px 0 20px}}
-@media(max-width:500px){.ticket{padding:16px 16px 10px;min-height:540px}.sheet label{padding:20px 14px;gap:4px 12px}.sheet .price{font-size:21px}.stamp{right:12px;font-size:22px}.boxes{gap:6px 14px}}
+@media(max-width:500px){.ticket{padding:16px 16px 10px;min-height:540px}.sheet label{padding:20px 14px;gap:4px 12px}.sheet .price{font-size:21px}.stamp{font-size:18px}.boxes{gap:6px 14px}}
 /* the demo on its own page */
 main .demo{max-width:720px;margin-inline:auto;padding-bottom:64px}
