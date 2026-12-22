@@ -1,38 +1,39 @@
 // The demo. build.mjs also runs this first part to print the starting view into the HTML.
 const TRADES={
- cleaning:{name:'cleaning',job:'Move-out clean',info:'2-bed apartment, keys back Friday',price:'$240',ask:'Do you do move-out cleans near Maple Grove?',others:['Deep clean','Weekly clean']},
- plumbing:{name:'plumbing',job:'Kitchen leak',info:'Drip under the sink since Monday',price:'$185',ask:'Do you fix kitchen leaks near Maple Grove?',others:['Water heater','Blocked drain']},
- hvac:{name:'HVAC',job:'AC tune-up',info:'One unit, last serviced 2 years ago',price:'$129',ask:'Do you do AC tune-ups near Maple Grove?',others:['Furnace repair','Duct cleaning']},
- landscaping:{name:'landscaping',job:'Lawn mowing',info:'Quarter acre, every two weeks',price:'$55',ask:'Do you mow lawns near Maple Grove?',others:['Hedge trim','Spring cleanup']},
- roofing:{name:'roofing',job:'Roof inspection',info:'Lost shingles in the last storm',price:'$150',ask:'Do you do roof inspections near Maple Grove?',others:['Gutter repair','Reroof quote']}
+ cleaning:{name:'cleaning',job:'Move-out clean',info:'2-bed apartment, keys back Friday',price:'$240',ask:'Do you do move-out cleans near Maple Grove?'},
+ plumbing:{name:'plumbing',job:'Kitchen leak',info:'Drip under the sink since Monday',price:'$185',ask:'Do you fix kitchen leaks near Maple Grove?'},
+ hvac:{name:'HVAC',job:'AC tune-up',info:'One unit, last serviced 2 years ago',price:'$129',ask:'Do you do AC tune-ups near Maple Grove?'},
+ landscaping:{name:'landscaping',job:'Lawn mowing',info:'Quarter acre, every two weeks',price:'$55',ask:'Do you mow lawns near Maple Grove?'},
+ roofing:{name:'roofing',job:'Roof inspection',info:'Lost shingles in the last storm',price:'$150',ask:'Do you do roof inspections near Maple Grove?'}
 };
 const ROUTES={price:'wants a price',question:'asks a question',booking:'books a time'};
-const LANES=['New request','Quote sent','Booked','Done'];
+// lane: 0 new, 1 quoted, 2 booked, 3 done. auto: what the system does. you: what a person does.
 function flow(trade,route){
- const t=TRADES[trade];
+ const t=TRADES[trade],yes='You’re booked for Friday at 10 AM. Need to change it? Use this link.';
  const steps={
   question:[
-   {lane:0,chat:[['form','Question from your website',t.ask],['auto','Thanks Sarah, we got your question. Someone will reply shortly.']],log:'Sarah becomes a contact, tagged by service. Your team gets an alert.'},
-   {lane:0,go:'Answer Sarah',chat:[['you','Yes, we cover Maple Grove. Would you like a price?'],['her','Yes please.']],log:'You answer her. Because she replied, automatic messages pause and you two can talk.'}],
-  price:[{lane:0,chat:[['form','Quote request: '+t.job,t.info],['auto','Thanks Sarah, we got your request and are working on a price.']],log:'Sarah becomes a contact, tagged by service. Your team gets a task to price the job.'}],
-  booking:[{lane:2,chat:[['form','Booking: '+t.job,'Friday, 10 AM'],['auto','You’re booked for Friday at 10 AM. Need to change it? Use this link.']],log:'Sarah picks a time without creating an account. She goes straight to Booked and skips every sales reminder.'}]
+   {lane:0,day:0,when:'Monday, 9:42 PM',chat:[['form','Question from your website',t.ask],['auto','Thanks Sarah, we got your question. Someone will reply shortly.']],auto:['Saves Sarah as a contact','Replies so she knows you got it'],log:'Sarah becomes a contact, tagged by service. Your team gets an alert.'},
+   {lane:0,day:1,when:'Tuesday, 7:55 AM',go:'Answer Sarah',chat:[['you','Yes, we cover Maple Grove. Would you like a price?'],['her','Yes please.']],auto:['Pauses messages when she replies'],you:['Answer her question'],log:'You answer her. Because she replied, automatic messages pause and you two can talk.'}],
+  price:[{lane:0,day:0,when:'Monday, 9:42 PM',chat:[['form','Quote request: '+t.job,t.info],['auto','Thanks Sarah, we got your request and are working on a price.']],auto:['Saves Sarah as a contact','Replies so she knows you got it'],log:'Sarah becomes a contact, tagged by service. Your team gets a task to price the job.'}],
+  booking:[{lane:2,day:0,when:'Monday, 9:42 PM',chat:[['form','Booking: '+t.job,'Friday, 10 AM'],['auto',yes]],auto:['Saves Sarah as a contact','Confirms the time she picked','Skips every sales reminder'],log:'Sarah picks a time without creating an account. She goes straight to Booked and skips every sales reminder.'}]
  }[route];
  if(route!=='booking')steps.push(
-  {lane:1,go:'Send the price',chat:[['you',t.job+' is '+t.price+'. Want to go ahead, or any questions?']],log:'You send the price. Her card moves to Quote sent and a reminder is scheduled.'},
-  {lane:1,go:'Wait a day',chat:[['auto','Hi Sarah, any questions about your '+t.price+' quote?']],log:'She hasn’t answered, so the reminder goes out by itself. Nobody had to remember.'},
-  {lane:2,go:'Sarah says yes',chat:[['her','Let’s do it. Friday morning?'],['auto','You’re booked for Friday at 10 AM. Need to change it? Use this link.']],log:'Quote reminders stop. The confirmation and calendar take over.'});
+  {lane:1,day:1,when:'Tuesday, 8:05 AM',go:'Send the price',chat:[['you',t.job+' is '+t.price+'. Want to go ahead, or any questions?']],auto:['Schedules a reminder'],you:['Send the price'],log:'You send the price. A reminder is scheduled in case she goes quiet.'},
+  {lane:1,day:2,when:'Wednesday, 8:05 AM',go:'Wait a day',chat:[['auto','Hi Sarah, any questions about your '+t.price+' quote?']],auto:['Sends the reminder'],log:'She hasn’t answered, so the reminder goes out by itself. Nobody had to remember.'},
+  {lane:2,day:2,when:'Wednesday, 8:31 AM',go:'Sarah says yes',chat:[['her','Let’s do it. Friday morning?'],['auto',yes]],auto:['Stops quote reminders','Confirms the booking'],log:'Quote reminders stop. The confirmation and calendar take over.'});
  steps.push(
-  {lane:2,go:'Day before the job',chat:[['auto','Reminder: we’ll see you tomorrow at 10 AM.']],log:'Sarah gets the time and a link to reschedule. Your team sees the job coming up.'},
-  {lane:3,go:'Finish the job',chat:[['you','All done today. Thank you, Sarah.']],log:'You mark the job complete. The card closes and no more reminders go out.'});
+  {lane:2,day:3,when:'Thursday, 10:00 AM',go:'Day before the job',chat:[['auto','Reminder: we’ll see you tomorrow at 10 AM.']],auto:['Reminds her about tomorrow'],log:'Sarah gets the time and a link to reschedule. Your team sees the job coming up.'},
+  {lane:3,day:4,when:'Friday, 1:00 PM',go:'Finish the job',chat:[['you','All done today. Thank you, Sarah.']],auto:['Closes the card, ends reminders'],you:['Do the job, mark it complete'],log:'You mark the job complete. The card closes and no more reminders go out.'});
  return steps;
 }
-function chatHTML(steps,i){
- const who={auto:'Sent automatically',you:'Sent by your team',her:'Sarah'};
- return steps.slice(0,i+1).flatMap(s=>s.chat).map(([k,a,b])=>k==='form'?`<li class="form"><b>${a}</b>${b}</li>`:`<li class="${k}"><span>${a}</span><small>${who[k]}</small></li>`).join('');
-}
-function lanesHTML(trade,lane){
- const t=TRADES[trade],o={1:['Priya K.',t.others[0]],2:['Marcus T.',t.others[1]]};
- return LANES.map((l,n)=>`<li${n===lane?' class="on"':''}>${l}<div>${n===lane?`<div class="job sarah"><b>Sarah M.</b>${t.job}</div>`:''}${o[n]?`<div class="job other"><b>${o[n][0]}</b>${o[n][1]}</div>`:''}</div></li>`).join('');
+const WHO={form:'Website form',auto:'Sent automatically',you:'Sent by your team',her:'Sarah'};
+function view(trade,route,i){
+ const seen=flow(trade,route).slice(0,i+1),s=seen[i];
+ const list=k=>seen.flatMap((x,j)=>(x[k]||[]).map(t=>`<li${j===i?' class="new"':''}>${t}</li>`));
+ const a=list('auto'),y=list('you');
+ return `<div class="trio"><div class="tally auto"><b>${a.length}</b><h3>handled for you</h3><ul>${a.join('')}</ul></div>
+<div class="phone"><p class="when">${s.when}</p><ol class="chat" tabindex="0" aria-label="Messages">${seen.flatMap(x=>x.chat).map(([k,p,q])=>q?`<li class="form"><b>${p}</b>${q}</li>`:`<li class="${k}"><span>${p}</span><small>${WHO[k]}</small></li>`).join('')}</ol></div>
+<div class="tally you"><b>${y.length}</b><h3>${y.length===1?'needs':'need'} you</h3><ul>${y.join('')||'<li class="none">Nothing yet. Enjoy your evening.</li>'}</ul></div></div>`;
 }
 // --- browser
 {
@@ -45,16 +46,14 @@ function lanesHTML(trade,lane){
 
  const demo=$('.demo');
  if(demo){
-  const trade=$('#trade'),route=$('#route'),chat=$('.chat',demo),next=$('#next'),back=$('#back');
-  let i=2;
+  const trade=$('#trade'),route=$('#route'),next=$('#next'),back=$('#back');
+  let i=+demo.dataset.start;
   const draw=()=>{
-   const steps=flow(trade.value,route.value),old=$('.sarah',demo)?.getBoundingClientRect();
-   chat.innerHTML=chatHTML(steps,i);chat.scrollTop=chat.scrollHeight;
-   $('.lanes',demo).innerHTML=lanesHTML(trade.value,steps[i].lane);
+   const steps=flow(trade.value,route.value),chat=()=>$('.chat',demo);
+   $('#stage').innerHTML=view(trade.value,route.value,i);
+   if(chat())chat().scrollTop=chat().scrollHeight;
    $('.log',demo).textContent=steps[i].log;
    next.textContent=steps[i+1]?.go||'Start again';back.disabled=!i;
-   const card=$('.sarah',demo),now=card.getBoundingClientRect(),dy=old?old.top-now.top:0;
-   if(dy&&!matchMedia('(prefers-reduced-motion:reduce)').matches)card.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)'});
   };
   next.onclick=()=>{i=(i+1)%flow(trade.value,route.value).length;draw()};
   back.onclick=()=>{if(i)i--;draw()};
