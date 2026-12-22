@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta name="theme-color" content="#0A1628"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-53%20-72%20371%20371%22%3E%3Crect%20x%3D%22-53%22%20y%3D%22-72%22%20width%3D%22371%22%20height%3D%22371%22%20rx%3D%2272%22%20fill%3D%22%230A1628%22%2F%3E%3Cpath%20fill%3D%22%2300C8F0%22%20d%3D%22M0%2084L39%2045H123L168%200H265L262%2010L232%2041H184L139%2087H49V113H264L219%20158H49V184H265L221%20228H0Z%22%2F%3E%3C%2Fsvg%3E">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elevorvia Technologies | CRM, CMS websites &amp; business automation</title>
-<meta name="description" content="CRM and marketing automation, CMS website development, technical SEO fixes and business automation for local service businesses. Compare introductory prices in USD.">
+<title>Elevorvia Technologies | Websites &amp; GoHighLevel CRM for local services</title>
+<meta name="description" content="Capture inquiries, quote requests and bookings on your website. Connect them to GoHighLevel CRM for tailored follow-ups through job completion.">
 <style>
 /* Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -179,6 +179,17 @@ footer a.brand:hover{color:var(--cyan)}
 .terms,.estimate{font-size:14px;max-width:900px}
 #roadmap p{max-width:740px}.estimate{margin-top:18px;font-weight:750}
 @media(max-width:950px){.cards{grid-template-columns:1fr}.cards h3{min-height:0}.repair{align-items:start;flex-direction:column;padding:22px;gap:16px}}
+
+@media(min-width:951px){.cards{grid-template-columns:1fr 1fr}}
+.cards h3{min-height:auto}
+.rates{width:100%;margin-top:auto;padding-top:16px}
+.rates a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #dae6f2;padding:15px 0;color:var(--ink)}
+.rates span{color:#006b87;white-space:nowrap}
+.rules{margin:18px 0;font-size:14px}
+.routes{margin-top:12px}
+.routes button[aria-pressed=true]{background:#006b87;border-color:#006b87}
+@media(max-width:420px){.rates a{flex-wrap:wrap}.panel h3{overflow-wrap:anywhere}}
+#next{width:100%;padding-inline:10px}#next:hover{transform:none}
 </style></head>
 <body><div id="app" @keydown.esc="menu=false">
 <header><div class="wrap">
@@ -192,7 +203,7 @@ footer a.brand:hover{color:var(--cyan)}
 <div class="hero">
 <div class="intro"><div class="flag">For local service businesses</div>
 <h1>Turn more leads<br>into <em>booked jobs.</em></h1>
-<p>We build and improve websites, follow up with leads automatically and connect the tools you use to run each job.</p>
+<p>Your website captures inquiries, quote requests and bookings. We connect it to GoHighLevel so your team can follow each customer through to a completed job.</p>
 <div class="row"><a class="btn" href="#services">See pricing <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a><a href="#demo" class="btn ghost"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg> Try the demo</a></div></div>
 <div class="art" aria-hidden="true"><svg viewBox="0 0 650 530">
 <defs>
@@ -222,51 +233,38 @@ footer a.brand:hover{color:var(--cyan)}
 </div></header>
 <main><section class="wrap" id="services">
 <div class="flag">Services & pricing</div>
-<h2>Choose your <em>starting point.</em></h2>
-<div class="cards"><article>
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V18H3ZM3 5L12 12L21 5M8 21H16"/></svg>
-<h3>CRM & Marketing Automation</h3>
-<div class="price">From <strong>$299</strong></div>
-<p>Capture inquiries and follow up while you’re on the job.</p>
-<ul><li>One lead form and sales pipeline</li><li>One three-email follow-up sequence</li><li>One booking calendar with reminders</li></ul>
-<a href="#contact" @click="pick(0)">Discuss CRM setup ↗︎</a>
+<h2>One customer journey.<br><em>Two connected services.</em></h2>
+<div class="cards">
+<article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22V20H2ZM2 9H22M6 6.5H7M10 6.5H11M9 9V20"/></svg>
+<h3>Website Development &amp; Optimization</h3>
+<p>Give customers a simple way to ask a question, request a quote or book an appointment. No customer login required.</p>
+<ul><li>Mobile-friendly service pages and clear booking options</li><li>Forms that collect the right details for each request</li><li>Speed, usability and technical SEO improvements</li></ul>
+<div class="rates"><a href="#contact" @click="pick(1)">New website <span>From $499 ↗</span></a><a href="#contact" @click="pick(2)">Existing site optimization <span>From $149 ↗</span></a></div>
 </article>
-<article>
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22V20H2ZM2 9H22M6 6.5H7M10 6.5H11M9 9V20"/></svg>
-<h3>CMS Websites & Optimization</h3>
-<div class="price">New sites from <strong>$499</strong></div>
-<p>Give local customers a simple way to find you and request a quote.</p>
-<ul><li>Up to four mobile-friendly pages</li><li>One quote form and basic technical SEO</li><li>Template setup with your text and photos</li></ul>
-<a href="#contact" @click="pick(1)">Discuss a new site ↗︎</a>
-</article>
-<article>
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 14H21V21H14ZM10 6H17V10M14 18H7V14"/></svg>
-<h3>Business Automation</h3>
-<div class="price">From <strong>$199</strong></div>
-<p>Cut out a repetitive task, like creating a job record after a booking.</p>
-<ul><li>One workflow connecting two apps</li><li>One trigger and up to three actions</li><li>Testing with sample data and a handover guide</li></ul>
-<a href="#contact" @click="pick(3)">Discuss a workflow ↗︎</a>
+<article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V18H3ZM3 5L12 12L21 5M8 21H16"/></svg>
+<h3>CRM &amp; Marketing Automation</h3>
+<p>We set up GoHighLevel around your sales process. Every request reaches the right person with a clear next step.</p>
+<ul><li>Contact records, service tags and pipeline stages</li><li>Tailored email and SMS follow-ups for each request type</li><li>Booking reminders and job tracking through completion</li></ul>
+<div class="rates"><a href="#contact" @click="pick(3)">GoHighLevel setup <span>From $299 ↗</span></a></div>
 </article></div>
-<div class="repair">
-<div><h3>Already have a website?</h3><p>Keep your current CMS. We’ll review up to five pages and fix up to three agreed issues with mobile layout, speed, page titles or indexing.</p></div>
-<div><div class="price">From <strong>$149</strong></div><a href="#contact" @click="pick(2)">Discuss website optimization ↗︎</a></div>
-</div>
-<p class="terms">Introductory one-time prices in USD. Each project includes one revision and a handover. We confirm the scope and total before starting. Hosting, domains, software subscriptions and usage fees are separate.</p>
+<div class="repair"><div><h3>Connect your website and CRM</h3><p>We’ll connect your forms and calendar to GoHighLevel, then test each route with you. Already have a site? We can start with the forms you use today.</p></div>
+<div><a href="#contact" @click="pick(0)">Request a combined quote ↗</a></div></div>
+<p class="terms">One-time starting prices in USD. Your proposal confirms the scope and total before work begins. Hosting, domains, GoHighLevel subscriptions and messaging fees are separate.</p>
 </section>
 <section id="demo" tabindex="-1"><div class="wrap split">
-<div><div class="brand light" aria-label="Elevorvia Technologies"><svg width="190" height="43" viewBox="0 0 1050 230" aria-hidden="true"><path fill="currentColor" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" fill="var(--word)" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22" fill="var(--word)">TECHNOLOGIES</text></svg></div><div class="flag">Interactive demo</div><h2>What happens after a quote request?</h2><p>Pick your industry and walk through a customer’s next steps. See when your team needs to get involved.</p>
+<div><div class="brand light" aria-label="Elevorvia Technologies"><svg width="190" height="43" viewBox="0 0 1050 230" aria-hidden="true"><path fill="currentColor" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" fill="var(--word)" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22" fill="var(--word)">TECHNOLOGIES</text></svg></div><div class="flag">Interactive demo</div><h2>Follow a request from start to finish.</h2><p>Choose your industry and a request type. See how the GoHighLevel workflow changes as the customer responds.</p>
 <div class="tags"><button v-for="(_,job) in jobs" :aria-pressed="job===industry" @click="choose(job)">{{job}}</button></div>
+<div class="tags routes"><button v-for="(_,key) in flows" :aria-pressed="key===route" @click="route=key;index=0">{{key}}</button></div>
+<p class="rules">A reply pauses automated follow-ups for a personal response. Opt-outs stop marketing messages. Booking ends sales reminders.</p>
 <small>Simulation only. No messages are sent or bookings made.</small></div>
 <div class="panel" v-cloak>
-<small>{{industry.toUpperCase()}} &nbsp; / &nbsp; STEP {{index+1}} OF 4</small>
-<div class="track"><i v-for="n in 4" :class="{on:n<=index+1}"></i></div>
+<small>{{industry.toUpperCase()}} &nbsp; / &nbsp; STEP {{index+1}} OF {{steps.length}}</small>
+<div class="track"><i v-for="n in steps.length" :class="{on:n<=index+1}"></i></div>
 <div aria-live="polite"><h3>{{steps[index][0]}}</h3><p>{{steps[index][1].replace('JOB',jobs[industry])}}</p></div>
-<button class="btn" id="next" @click="index=(index+1)%4">{{steps[index][2]}} <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button></div>
+<button class="btn" id="next" @click="index=(index+1)%steps.length">{{steps[index][2]}} <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button></div>
 </div></section>
-<section class="wrap" id="roadmap"><div class="flag">Planned service · not yet available</div>
-<h2>AI Agents &amp; <em>Intelligent Solutions</em></h2>
-<p>Our first planned pilot is a website assistant that answers common questions from your approved FAQs and hands complex requests to your team.</p><p class="estimate">Estimated pilot setup from $499 USD. Final pricing will be confirmed at launch.</p></section></main>
-<footer id="contact"><div class="foot"><div><a class="brand" href="#" aria-label="Elevorvia Technologies home"><svg width="190" height="43" viewBox="0 0 1050 230" aria-hidden="true"><path fill="currentColor" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" fill="var(--word)" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22" fill="var(--word)">TECHNOLOGIES</text></svg></a><h2>Let’s talk about your workflow.</h2><p>Tell Shayan about your business, the tools you use and what you’d like to improve.</p>
+</main>
+<footer id="contact"><div class="foot"><div><a class="brand" href="#" aria-label="Elevorvia Technologies home"><svg width="190" height="43" viewBox="0 0 1050 230" aria-hidden="true"><path fill="currentColor" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" fill="var(--word)" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22" fill="var(--word)">TECHNOLOGIES</text></svg></a><h2>Let’s plan your setup.</h2><p>Tell Shayan about your business, the tools you use and what you’d like to improve.</p>
 <a class="phone" href="tel:+19452934722">+1 (945) 293-4722</a>
 <a href="https://www.linkedin.com/in/msk2k1/">Connect on LinkedIn ↗︎</a>
 <small>Elevorvia Technologies<br>Elevating business through technology.</small></div>
@@ -274,7 +272,7 @@ footer a.brand:hover{color:var(--cyan)}
 <label>Your name<input autocomplete="name" v-model.trim="person" required maxlength="60" pattern=".*\S.*"></label>
 <label>Business name (optional)<input autocomplete="organization" v-model.trim="company" maxlength="70"></label>
 <label>What can we help with?<select v-model="service" @change="status=''"><option v-for="item in offerings" :key="item">{{item}}</option></select></label>
-<label>Message<textarea v-model.trim="message" rows="4" maxlength="450" required placeholder="We need a way to follow up on quotes…"></textarea></label>
+<label>Message<textarea v-model.trim="message" rows="4" maxlength="450" required placeholder="We have a website and need help following up on quotes…"></textarea></label>
 <p>Opens your messaging app with a draft for +1 (945) 293-4722. Review it and tap Send there. On desktop, you can copy the message for LinkedIn.</p>
 <div class="actions"><button>Open SMS draft ↗︎</button><button class="outline" type="button" @click="copy">Copy message</button></div>
 <div role="status">{{status}}</div><textarea v-if="manual" readonly aria-label="Copy draft manually" :value="draft"></textarea>
@@ -282,12 +280,14 @@ footer a.brand:hover{color:var(--cyan)}
 <script src="./vue.global.prod.js"></script>
 <script>
 Vue.createApp({
- data(){return {menu:false,jobs:{"Cleaning":"a move-out clean","Plumbing":"a kitchen leak repair","HVAC":"an AC tune-up","Landscaping":"a lawn care estimate","Roofing":"a roof inspection"},industry:'Cleaning',steps:[
-['Quote request','Sarah requests JOB through your website. You’re with another customer when the request comes in.','Submit sample request'],
-['New inquiry','Your CRM creates a lead for JOB, alerts your team and sends Sarah a confirmation with a booking link.','Advance 24 hours'],
-['Follow-up sent','Sarah hasn’t replied or booked. A reminder invites her to pick a time. She chooses Friday at 10 AM.','Confirm sample booking'],
-['Appointment booked','Friday at 10 AM is reserved. The CRM stops sales follow-ups and schedules an appointment reminder.','Restart demo']],index:0,person:'',company:'',offerings:["CRM & Marketing Automation","New CMS website","Existing website optimization","Business Automation"],service:'CRM & Marketing Automation',message:'',status:'',manual:false}},
- computed:{draft(){return 'Hi Elevorvia, this is '+this.person+(this.company?' from '+this.company:'')+'. I’m interested in '+this.service+'.\n'+this.message}},
+ data(){return {menu:false,jobs:{"Cleaning":"a move-out clean","Plumbing":"a kitchen leak repair","HVAC":"an AC tune-up","Landscaping":"a lawn mowing service","Roofing":"a roof inspection"},industry:'Cleaning',flows:{"Inquiry":[["A question arrives","Sarah asks whether you offer JOB in her area. She submits the website form without creating an account.","Send inquiry"],["New inquiry","GoHighLevel updates Sarah’s contact, tags the inquiry by service and alerts your team to answer her question.","Answer Sarah"],["Ready for a quote","Sarah replies and asks for pricing. The inquiry reminders stop. Your team sends a quote and moves her to Quote sent.","Accept quote"]],"Quote request":[["A customer wants a price","Sarah requests a quote for JOB and shares the details your team needs to price the work.","Submit request"],["Estimate needed","GoHighLevel tags Sarah as a quote prospect, confirms receipt and assigns the estimate to your team.","Send estimate"],["Quote sent","The quote is still open. Sarah receives a reminder with a link to accept or ask a question.","Accept quote"]],"Booking":[["A customer picks a time","Sarah selects Friday at 10 AM for JOB on your website. She can book without creating an account.","Book appointment"],["Booking confirmed","GoHighLevel records Sarah as booked, confirms the time and skips inquiry and quote follow-ups.","View reminder"]]},route:'Inquiry',index:0,person:'',company:'',offerings:['Website + GoHighLevel CRM','New website','Existing website optimization','GoHighLevel CRM & Marketing Automation'],service:'Website + GoHighLevel CRM',message:'',status:'',manual:false}},
+ computed:{
+ steps(){
+ const sequence=[...this.flows[this.route]];
+ if(this.route!=='Booking')sequence.push(['Quote accepted','Sarah picks Friday at 10 AM. GoHighLevel updates her stage to Booked and replaces quote follow-ups with an appointment confirmation.','View reminder']);
+ return [...sequence,['Appointment reminder','Sarah receives the time and a rescheduling link. Your team sees the upcoming job in GoHighLevel.','Start job'],['Work in progress','Your team begins JOB. Sales messages stay off while the job is open.','Mark service complete'],['Service completed','Your team marks the job complete in GoHighLevel. The workflow closes the opportunity and ends the remaining reminders.','Restart demo']]
+ },
+ draft(){return 'Hi Elevorvia, this is '+this.person+(this.company?' from '+this.company:'')+'. I’m interested in '+this.service+'.\n'+this.message}},
  methods:{
  pick(i){this.service=this.offerings[i];this.status='';this.manual=false},
  choose(job){this.industry=job;this.index=0},
