@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shayan-2k1.github.io/elevorvia-website/sitemap.xml
