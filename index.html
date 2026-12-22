@@ -256,7 +256,7 @@ footer a.brand:hover{color:var(--cyan)}
 <div class="tags"><button v-for="(_,job) in jobs" :aria-pressed="job===industry" @click="choose(job)">{{job}}</button></div>
 <div class="tags routes"><button v-for="(_,key) in flows" :aria-pressed="key===route" @click="route=key;index=0">{{key}}</button></div>
 <p class="rules">A reply pauses automated follow-ups for a personal response. Opt-outs stop marketing messages. Booking ends sales reminders.</p>
-<small>Simulation only. No messages are sent or bookings made.</small></div>
+</div>
 <div class="panel" v-cloak>
 <small>{{industry.toUpperCase()}} &nbsp; / &nbsp; STEP {{index+1}} OF {{steps.length}}</small>
 <div class="track"><i v-for="n in steps.length" :class="{on:n<=index+1}"></i></div>
