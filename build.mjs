@@ -1,29 +1,28 @@
 // Writes every page. Run: node build.mjs
 // Edit text here, styles in styles.css, behaviour in site.js.
+import design from './design.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const SITE='https://shayan-2k1.github.io/elevorvia-website/'; // change this when you add a custom domain
 const FORM_ENDPOINT=''; // paste a form or webhook URL here to receive requests directly
 const OUT=process.argv[2]||'.',PREVIEW=!!process.argv[2];
 const demoJS=readFileSync('site.js','utf8').split('// --- browser')[0];
-const D=new Function(demoJS+';return{TRADES,ROUTES,flow,chatHTML,lanesHTML}')();
+const D=new Function(demoJS+';return{TRADES,ROUTES,flow,view}')();
 const E=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const TEL='<a class="tel" href="tel:+19452934722">+1 (945) 293-4722</a>';
 const logo=(mark,word)=>`<svg viewBox="0 0 1050 230" aria-hidden="true"><path fill="${mark}" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><g fill="${word}" font-family="Manrope,Arial,sans-serif"><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22">TECHNOLOGIES</text></g></svg>`;
 
-const nav=(r,cur)=>{const a=(h,t)=>`<li><a href="${h}"${cur===t?' aria-current="page"':''}>${t}</a></li>`;return `<nav class="wrap" aria-label="Main"><a class="brand" href="${r||'./'}" aria-label="Elevorvia Technologies home">${logo('#0a1628','#0a1628')}</a>
+const nav=(r,cur)=>{const a=(h,t)=>`<li><a href="${h}"${cur===t?' aria-current="page"':''}>${t}</a></li>`;return `<nav class="wrap" aria-label="Main"><a class="brand" href="${r||'./'}" aria-label="Elevorvia Technologies home">${logo('var(--mark)','currentColor')}</a>
 <ul id="links">${a(r+'website-development/','New websites')}${a(r+'website-optimization/','Website fixes')}${a(r+'crm-marketing-automation/','GoHighLevel setup')}${a(r+'#prices','Prices')}${a(r+'about/','About')}</ul>
 <a class="btn" href="${r}contact/">Get a quote</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button></nav>`};
 const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/','New websites'],['website-optimization/','Website fixes'],['crm-marketing-automation/','GoHighLevel setup'],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies. Websites and GoHighLevel for local service businesses.</p></div></footer>`;
 
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.name||v}</option>`).join('');
-const first=D.flow('cleaning','price');
-const demo=`<section class="demo" id="demo" aria-label="Example of a customer request">
+const start=design.start,first=D.flow('cleaning','price');
+const demo=`<section class="demo" id="demo" data-start="${start}" aria-label="Example of a customer request">
 <div class="say"><span>A</span><select id="trade" aria-label="Type of business">${opt(D.TRADES)}</select><span>customer</span><select id="route" aria-label="What the customer does">${opt(D.ROUTES)}</select></div>
-<div class="play"><div><h2>What Sarah sees</h2><div class="phone"><header>Your business</header><ol class="chat" tabindex="0" aria-label="Messages">${D.chatHTML(first,2)}</ol></div></div>
-<div class="right"><h2>What you see in GoHighLevel</h2><ol class="lanes">${D.lanesHTML('cleaning',first[2].lane)}</ol>
-<p class="log" aria-live="polite">${first[2].log}</p>
-<div class="ctl"><button class="btn plain" id="back">Back</button><button class="btn" id="next">${first[3].go}</button></div></div></div>
-<p class="note">Example conversation with made-up customers and prices. Your messages and timing are set up around how you work.</p></section>`;
+<div id="stage">${D.view('cleaning','price',start)}</div>
+<div class="tell"><p class="log" aria-live="polite">${first[start].log}</p><div class="ctl"><button class="btn plain" id="back"${start?'':' disabled'}>Back</button><button class="btn" id="next">${first[start+1].go}</button></div></div>
+<p class="note">Example with a made-up customer and prices. Your messages and timing are set up around how you work.</p></section>`;
 
 const services=[['both','Website and GoHighLevel together'],['website','New website'],['fixes','Fixes to my current website'],['crm','GoHighLevel setup']];
 const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<a href="https://www.linkedin.com/in/msk2k1/">Message me on LinkedIn</a></div>
@@ -37,28 +36,19 @@ const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap t
 <div class="btns"><button class="btn" id="send">Open as a text</button><button class="btn plain" type="button" id="copy">Copy message</button></div><div role="status"></div>
 <noscript><p>The form needs JavaScript. Please call or text the number on this page.</p></noscript></form></div></section>`;
 
-const row=(name,text,ticks,price,href,link)=>`<li><div><h3>${name}</h3><p>${text}</p></div><ul class="ticks">${ticks.map(t=>`<li>${t}</li>`).join('')}</ul><div class="cost"><small>from</small><span class="price">$${price}</span><a href="${href}">${link}</a></div></li>`;
 const rules=`<dl class="rules"><div><dt>A customer replies</dt><dd>Automatic messages pause so a person can take over the conversation.</dd></div><div><dt>They book</dt><dd>Sales reminders end. Appointment details and a reschedule link take their place.</dd></div><div><dt>They opt out</dt><dd>Marketing messages stop.</dd></div><div><dt>The job is finished</dt><dd>Your team marks it complete, and any remaining reminders are cancelled.</dd></div></dl>`;
 const q=(a,b)=>`<details><summary>${a}</summary><p>${b}</p></details>`;
 
-const home=`<header class="sky">${nav('','')}<div class="wrap"><div class="open"><h1>Stop losing jobs to slow replies.</h1><div><p>I build websites for local service businesses and connect them to GoHighLevel. Requests get a reply, quotes get followed up, and booked jobs land on your calendar.</p><div class="btns"><a class="btn" href="#contact">Get a quote</a><a class="btn plain" href="#prices">See prices</a></div></div></div></div></header>
-<main id="content"><div class="sky"><div class="wrap">${demo}</div></div>
-<section class="band wrap" id="prices"><div class="lead"><h2>Three jobs I do, priced up front</h2><p>Take one or combine them. You get the scope and total in writing before any work starts.</p></div>
-<ul class="sheet">${row('Fix the website you have','Keep your site. Remove what stops people calling or asking for a price.',['Test the path to a request on a phone','Repair forms, buttons and slow pages','Titles, links and indexing for search'],149,'website-optimization/','What gets fixed')}${row('Set up GoHighLevel','One place to see who needs a reply, which quotes are open and what’s booked.',['Contacts, service tags and pipeline stages','Email and SMS follow-up for each request type','Booking reminders through to a finished job'],299,'crm-marketing-automation/','What gets set up')}${row('Build a new website','Service pages that let people ask, get a price or book without an account.',['Mobile-friendly pages for each service','Forms that ask the right questions','A clear way to book a time'],499,'website-development/','What gets built')}</ul>
-<div class="both"><div><h3>Want the website and GoHighLevel connected?</h3><p>I link your forms and calendar to the pipeline, then test each route with you. If you already have a site, we can start with the forms on it.</p></div><a class="btn" href="#contact" data-pick="both">Get a combined quote</a></div>
-<p class="fine">One-time starting prices in USD. Hosting, domains, GoHighLevel subscriptions and messaging fees are separate.</p></section>
-<section class="dark band"><div class="wrap"><div class="lead"><h2>Follow-up that knows when to stop</h2><p>Nobody wants a “just checking in” text after they’ve already booked. Every message has a reason to end.</p></div>${rules}</div></section>
-<section class="band wrap"><h2>How we’d work together</h2><ol class="steps"><li><h3>Show me a real request</h3><p>Walk me through a recent one. Where did it arrive, who replied, and how did you know the job was finished?</p></li><li><h3>Agree the scope and price</h3><p>We keep what already works and list what needs to change. You approve the total first.</p></li><li><h3>Test it before handover</h3><p>We send sample requests from your website to your team, including replies and changed appointments.</p></li></ol></section>
-<section class="band wrap" style="padding-top:0"><div class="faq"><h2>Before you ask</h2><div>${q('Do I need GoHighLevel already?','No. I can set it up from the start. You pay the subscription and messaging fees to the provider, separate from my setup price.')}${q('Can I keep my current website?','Yes. If it already brings in leads, we can fix the weak spots or connect its existing forms to GoHighLevel.')}${q('Will my customers have to create an account?','No. They can ask a question, request a price or book a time without logging in.')}${q('Can you get me to the top of Google?','I fix technical problems that hold a site back, but nobody can honestly guarantee a ranking.')}${q('Who does the work?','I do. I’m Shayan, a software developer, and I’m the person you’ll talk to throughout.')}</div></div></section>
-${contact('','h2')}</main>`;
+const faq=`${q('Do I need GoHighLevel already?','No. I can set it up from the start. You pay the subscription and messaging fees to the provider, separate from my setup price.')}${q('Can I keep my current website?','Yes. If it already brings in leads, we can fix the weak spots or connect its existing forms to GoHighLevel.')}${q('Will my customers have to create an account?','No. They can ask a question, request a price or book a time without logging in.')}${q('Can you get me to the top of Google?','I fix technical problems that hold a site back, but nobody can honestly guarantee a ranking.')}${q('Who does the work?','I do. I’m Shayan, a software developer, and I’m the person you’ll talk to throughout.')}`;
+const home=design.home({nav:nav('',''),demo,rules,faq,contact:contact('','h2')});
 
-const phone=(inner)=>`<svg viewBox="0 0 210 380" aria-hidden="true"><rect x="3" y="3" width="204" height="374" rx="26" fill="#fff" stroke="#0a1628" stroke-width="6"/><g font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="13" fill="#0a1628">${inner}</g></svg>`;
+const phone=(inner)=>`<svg viewBox="0 0 210 380" aria-hidden="true"><rect x="3" y="3" width="204" height="374" rx="26" fill="#fff" stroke="var(--ink)" stroke-width="6"/><g font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="13" fill="var(--ink)">${inner}</g></svg>`;
 const bar=(x,y,w,c='#c9d3de',h=9)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`;
-const key=(y,t,c)=>`<rect x="22" y="${y}" width="166" height="38" rx="5" fill="${c}" stroke="#0a1628" stroke-width="2"/><text x="105" y="${y+24}" text-anchor="middle">${t}</text>`;
-const cal=(y,n)=>Array.from({length:n*5},(_,i)=>`<rect x="${22+i%5*34}" y="${y+(i/5|0)*30}" width="29" height="25" rx="3" fill="${i===8?'#ffd60a':'#e6ebf0'}"/>`).join('');
+const key=(y,t,c)=>`<rect x="22" y="${y}" width="166" height="38" rx="5" fill="${c}" stroke="var(--ink)" stroke-width="2"/><text x="105" y="${y+24}" text-anchor="middle">${t}</text>`;
+const cal=(y,n)=>Array.from({length:n*5},(_,i)=>`<rect x="${22+i%5*34}" y="${y+(i/5|0)*30}" width="29" height="25" rx="3" fill="${i===8?'var(--c2)':'#e6ebf0'}"/>`).join('');
 const pics={
- dev:`<div class="pic one"><figure>${phone(`<text x="22" y="48" font-size="17" font-weight="800">Move-out cleaning</text>${bar(22,60,160)}${bar(22,75,120)}${key(102,'Ask a question','#fff')}${key(150,'Get a price','#00c8f0')}${key(198,'Book a time','#ffd60a')}<text x="22" y="268">Areas we cover</text>${bar(22,280,150)}${bar(22,295,130)}${bar(22,310,90)}`)}</figure></div>`,
- fix:`<div class="pic"><figure>${phone(`<text x="22" y="48" font-size="16" font-weight="800">Book a visit</text>${cal(62,10)}`)}<figcaption>Before: the calendar pushes “Call” off the screen</figcaption></figure><figure>${phone(`<text x="22" y="48" font-size="16" font-weight="800">Book a visit</text>${cal(62,5)}${key(232,'Book Friday, 10 AM','#ffd60a')}${key(280,'Call us','#00c8f0')}`)}<figcaption>After: both choices are in reach</figcaption></figure></div>`};
+ dev:`<div class="pic one"><figure>${phone(`<text x="22" y="48" font-size="17" font-weight="800">Move-out cleaning</text>${bar(22,60,160)}${bar(22,75,120)}${key(102,'Ask a question','#fff')}${key(150,'Get a price','var(--c1)')}${key(198,'Book a time','var(--c2)')}<text x="22" y="268">Areas we cover</text>${bar(22,280,150)}${bar(22,295,130)}${bar(22,310,90)}`)}</figure></div>`,
+ fix:`<div class="pic"><figure>${phone(`<text x="22" y="48" font-size="16" font-weight="800">Book a visit</text>${cal(62,10)}`)}<figcaption>Before: the calendar pushes “Call” off the screen</figcaption></figure><figure>${phone(`<text x="22" y="48" font-size="16" font-weight="800">Book a visit</text>${cal(62,5)}${key(232,'Book Friday, 10 AM','var(--c2)')}${key(280,'Call us','var(--c1)')}`)}<figcaption>After: both choices are in reach</figcaption></figure></div>`};
 const inner=(cur,h1,p,cta,key,pic)=>`<header class="sky">${nav('../',cur)}<div class="wrap top${pic?'':' solo'}"><div><h1>${h1}</h1><p>${p}</p><a class="btn" href="../contact/${key?'#'+key:''}">${cta}</a></div>${pic||''}</div></header>`;
 const points=a=>`<section class="band wrap"><div class="points">${a.map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</div></section>`;
 const ask=(price,h,p,key,cta)=>`<section class="sky band"><div class="wrap ask"><div><small>from</small><span class="price">$${price}</span></div><div><h2>${h}</h2><p>${p}</p></div><a class="btn" href="../contact/#${key}">${cta}</a></div></section>`;
@@ -88,11 +78,11 @@ for(const p of pages){
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${E(p.title)}</title>
 <meta name="description" content="${E(p.desc)}">
-<meta name="theme-color" content="#00C8F0">
+<meta name="theme-color" content="${design.theme}">
 <script>document.documentElement.className='js'</script>
 <link rel="icon" href="${r}logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r}logo.png">
-<link rel="preload" as="font" type="font/woff2" href="${r}barlow.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="${r}head.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="${r}manrope.woff2" crossorigin>
 <link rel="stylesheet" href="${r}styles.css">
 ${lost?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">
@@ -104,7 +94,7 @@ ${lost?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${u
 <meta property="og:image" content="${SITE}share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Elevorvia Technologies: Stop losing jobs to slow replies">
+<meta property="og:image:alt" content="Elevorvia Technologies: ${design.headline}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`}
 </head>
@@ -115,7 +105,7 @@ ${foot(r)}
 </body></html>
 `;
  // Preview hosts don't open folder links, so point them at the files.
- if(PREVIEW)html=html.replace(/href="((?:\.\.?\/)?(?:[a-z-]+\/)?)(#[a-z]*)?"/g,(m,a,b='')=>a?`href="${a}index.html${b}"`:m).replace('</title>','</title>\n<meta name="claude:search" content="Marketing website for Elevorvia Technologies: websites and GoHighLevel setup for local service businesses. Visitors play a demo of a customer request, compare prices and send a message. Bright cyan, navy and yellow.">');
+ if(PREVIEW)html=html.replace(/href="((?:\.\.?\/)?(?:[a-z-]+\/)?)(#[a-z]*)?"/g,(m,a,b='')=>a?`href="${a}index.html${b}"`:m).replace('</title>',`</title>\n<meta name="claude:search" content="Marketing website for Elevorvia Technologies: websites and GoHighLevel setup for local service businesses. Visitors play a demo of a customer request, compare prices and send a message. ${design.look}">`);
  const file=lost?'404.html':p.path+'index.html';
  if(!lost)mkdirSync(`${OUT}/${p.path}`,{recursive:true});
  writeFileSync(`${OUT}/${file}`,html);
