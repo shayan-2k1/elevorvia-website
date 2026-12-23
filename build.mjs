@@ -6,7 +6,7 @@ const SITE='https://shayan-2k1.github.io/elevorvia-website/'; // change this whe
 const FORM_ENDPOINT=''; // paste a form or webhook URL here to receive requests directly
 // Service names used in the menu, footer, price sheet and form.
 const NAMES={website:'Booking-ready Websites',fixes:'Website Tune-up',crm:'Follow-up on Autopilot'};
-const TAGLINE='Websites and GoHighLevel for local service businesses.';
+const TAGLINE='Elevating local businesses, one booked job at a time.';
 const OUT=process.argv[2]||'.',PREVIEW=!!process.argv[2];
 // Changes whenever the file changes, so returning visitors never get an old saved copy.
 const ver=f=>f+'?v='+createHash('md5').update(readFileSync(f)).digest('hex').slice(0,8);
@@ -19,7 +19,7 @@ const logo=(mark,word)=>`<svg viewBox="0 0 1050 230" aria-hidden="true"><path fi
 const nav=(r,cur)=>{const a=(h,t)=>`<li><a href="${h}"${cur===t?' aria-current="page"':''}>${t}</a></li>`;return `<nav class="wrap" aria-label="Main"><a class="brand" href="${r||'./'}" aria-label="Elevorvia Technologies home">${logo('#0a1628','#0a1628')}</a>
 <ul id="links">${a(r+'website-development/',NAMES.website)}${a(r+'website-optimization/',NAMES.fixes)}${a(r+'crm-marketing-automation/',NAMES.crm)}${a(r+'#prices','Prices')}${a(r+'about/','About')}</ul>
 <a class="btn" href="${r}contact/">Get a quote</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button></nav>`};
-const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/',NAMES.website],['website-optimization/',NAMES.fixes],['crm-marketing-automation/',NAMES.crm],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies. ${TAGLINE}</p></div></footer>`;
+const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/',NAMES.website],['website-optimization/',NAMES.fixes],['crm-marketing-automation/',NAMES.crm],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies: ${TAGLINE}</p></div></footer>`;
 
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.name||v}</option>`).join('');
 const first=D.flow('cleaning','price');
