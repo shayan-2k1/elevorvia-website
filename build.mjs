@@ -5,8 +5,8 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const SITE='https://shayan-2k1.github.io/elevorvia-website/'; // change this when you add a custom domain
 const FORM_ENDPOINT=''; // paste a form or webhook URL here to receive requests directly
 // Service names used in the menu, footer, price sheet and form.
-const NAMES={website:'Booking-ready websites',fixes:'Website tune-up',crm:'Follow-up on autopilot'};
-const TAGLINE='Elevating local business growth through technology.';
+const NAMES={website:'Booking-ready Websites',fixes:'Website Tune-up',crm:'Follow-up on Autopilot'};
+const TAGLINE='Websites and GoHighLevel for local service businesses.';
 const OUT=process.argv[2]||'.',PREVIEW=!!process.argv[2];
 // Changes whenever the file changes, so returning visitors never get an old saved copy.
 const ver=f=>f+'?v='+createHash('md5').update(readFileSync(f)).digest('hex').slice(0,8);
@@ -19,7 +19,7 @@ const logo=(mark,word)=>`<svg viewBox="0 0 1050 230" aria-hidden="true"><path fi
 const nav=(r,cur)=>{const a=(h,t)=>`<li><a href="${h}"${cur===t?' aria-current="page"':''}>${t}</a></li>`;return `<nav class="wrap" aria-label="Main"><a class="brand" href="${r||'./'}" aria-label="Elevorvia Technologies home">${logo('#0a1628','#0a1628')}</a>
 <ul id="links">${a(r+'website-development/',NAMES.website)}${a(r+'website-optimization/',NAMES.fixes)}${a(r+'crm-marketing-automation/',NAMES.crm)}${a(r+'#prices','Prices')}${a(r+'about/','About')}</ul>
 <a class="btn" href="${r}contact/">Get a quote</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button></nav>`};
-const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/',NAMES.website],['website-optimization/',NAMES.fixes],['crm-marketing-automation/',NAMES.crm],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies: ${TAGLINE}</p></div></footer>`;
+const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/',NAMES.website],['website-optimization/',NAMES.fixes],['crm-marketing-automation/',NAMES.crm],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies. ${TAGLINE}</p></div></footer>`;
 
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.name||v}</option>`).join('');
 const first=D.flow('cleaning','price');
@@ -31,7 +31,7 @@ const demo=`<section class="demo" id="demo" aria-label="Example of a customer re
 <div class="ctl"><button class="btn plain" id="back">Back</button><button class="btn" id="next">${first[3].go}</button></div></div></div>
 <p class="note">Example conversation with made-up customers and prices. Your messages and timing are set up around how you work.</p></section>`;
 
-const services=[['both','Website and follow-up together'],['website','Booking-ready website'],['fixes',NAMES.fixes],['crm',NAMES.crm+' (GoHighLevel)']];
+const services=[['both','Website and follow-up together'],['website','Booking-ready Website'],['fixes',NAMES.fixes],['crm',NAMES.crm+' (GoHighLevel)']];
 const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<a href="https://www.linkedin.com/in/msk2k1/">Message me on LinkedIn</a></div>
 <form id="request" data-endpoint="${E(FORM_ENDPOINT)}">
 <label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="60" pattern=".*\\S.*"></label>
@@ -50,7 +50,7 @@ const q=(a,b)=>`<details><summary>${a}</summary><p>${b}</p></details>`;
 const home=`<header class="sky">${nav('','')}<div class="wrap"><div class="open"><h1>Stop losing jobs to slow replies.</h1><div><p>I build websites for local service businesses and connect them to GoHighLevel. Requests get a reply, quotes get followed up, and booked jobs land on your calendar.</p><div class="btns"><a class="btn" href="#contact">Get a quote</a><a class="btn plain" href="#prices">See prices</a></div></div></div></div></header>
 <main id="content"><div class="sky"><div class="wrap">${demo}</div></div>
 <section class="band wrap" id="prices"><div class="lead"><h2>Three jobs I do, priced up front</h2><p>Take one or combine them. You get the scope and total in writing before any work starts.</p></div>
-<ul class="sheet">${row(NAMES.fixes,'Keep the site you have. Remove what stops people calling or asking for a price.',['Test the path to a request on a phone','Repair forms, buttons and slow pages','Titles, links and indexing for search'],149,'website-optimization/','What gets fixed')}${row(NAMES.crm,'GoHighLevel, set up for you. One place to see who needs a reply, which quotes are open and what’s booked.',['Contacts, service tags and pipeline stages','Email and SMS follow-up for each request type','Booking reminders through to a finished job'],299,'crm-marketing-automation/','What gets set up')}${row('Booking-ready website','A new site with service pages that let people ask, get a price or book without an account.',['Mobile-friendly pages for each service','Forms that ask the right questions','A clear way to book a time'],499,'website-development/','What gets built')}</ul>
+<ul class="sheet">${row(NAMES.fixes,'Keep the site you have. Remove what stops people calling or asking for a price.',['Test the path to a request on a phone','Repair forms, buttons and slow pages','Titles, links and indexing for search'],149,'website-optimization/','What gets fixed')}${row(NAMES.crm,'GoHighLevel, set up for you. One place to see who needs a reply, which quotes are open and what’s booked.',['Contacts, service tags and pipeline stages','Email and SMS follow-up for each request type','Booking reminders through to a finished job'],299,'crm-marketing-automation/','What gets set up')}${row('Booking-ready Website','A new site with service pages that let people ask, get a price or book without an account.',['Mobile-friendly pages for each service','Forms that ask the right questions','A clear way to book a time'],499,'website-development/','What gets built')}</ul>
 <div class="both"><div><h3>Want the website and GoHighLevel connected?</h3><p>I link your forms and calendar to the pipeline, then test each route with you. If you already have a site, we can start with the forms on it.</p></div><a class="btn" href="#contact" data-pick="both">Get a combined quote</a></div>
 <p class="fine">One-time starting prices in USD. Hosting, domains, GoHighLevel subscriptions and messaging fees are separate.</p></section>
 <section class="dark band"><div class="wrap"><div class="lead"><h2>Follow-up that knows when to stop</h2><p>Nobody wants a “just checking in” text after they’ve already booked. Every message has a reason to end.</p></div>${rules}</div></section>

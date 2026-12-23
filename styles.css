@@ -160,7 +160,7 @@ form [role=status]:not(:empty){margin-top:16px}
 .foot p{color:#b9c7d8;margin-top:12px}
 
 @media(max-width:1180px){nav{gap:20px;font-size:15px}nav ul{gap:18px}}
-@media(max-width:1000px){
+@media(max-width:1030px){
  .menu{display:block}
  .js nav ul{display:none;position:absolute;z-index:5;top:76px;left:0;right:0;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:12px 20px;margin:0}
  .js nav.show ul{display:grid;gap:0}
