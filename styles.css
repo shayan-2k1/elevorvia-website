@@ -31,7 +31,7 @@ button,select,summary{cursor:pointer}
 /* navigation */
 nav{display:flex;align-items:center;gap:30px;min-height:84px;position:relative;font-size:16px;font-weight:700}
 nav ul{display:flex;gap:28px;list-style:none;margin-left:auto}
-nav ul a{display:block;padding:10px 0;text-decoration:none}
+nav ul a{white-space:nowrap;display:block;padding:10px 0;text-decoration:none}
 nav ul a:hover,nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 nav .btn{min-height:46px;padding:8px 18px;white-space:nowrap}
 .brand{flex:none}
@@ -159,7 +159,8 @@ form [role=status]:not(:empty){margin-top:16px}
 .foot a:hover{text-decoration:underline}
 .foot p{color:#b9c7d8;margin-top:12px}
 
-@media(max-width:940px){
+@media(max-width:1180px){nav{gap:20px;font-size:15px}nav ul{gap:18px}}
+@media(max-width:1030px){
  .menu{display:block}
  .js nav ul{display:none;position:absolute;z-index:5;top:76px;left:0;right:0;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:12px 20px;margin:0}
  .js nav.show ul{display:grid;gap:0}
