@@ -17,6 +17,7 @@ const demoJS=readFileSync('site.js','utf8').split('// --- browser')[0];
 const D=new Function(demoJS+';return{TRADES,ROUTES,flow,chatHTML,lanesHTML}')();
 const E=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const LINKEDIN='https://www.linkedin.com/in/msk2k1/';
+const EMAIL='hello@elevorvia.com';
 const TEL='<a class="tel" href="tel:+19452934722">+1 (945) 293-4722</a>';
 const logo=(mark,word)=>`<svg viewBox="0 0 1050 230" aria-hidden="true"><path fill="${mark}" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><g fill="${word}" font-family="Manrope,Arial,sans-serif"><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22">TECHNOLOGIES</text></g></svg>`;
 
@@ -36,7 +37,7 @@ const demo=`<section class="demo" id="demo" aria-label="Example of a customer re
 <p class="note">Example conversation with made-up customers and prices. Your messages and timing are set up around how you work.</p></section>`;
 
 const services=[['website',NAMES.website],['fixes',NAMES.fixes],['crm',NAMES.crm+' (GoHighLevel)']];
-const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<a href="${LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
+const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<ul class="reach"><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="${LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn</a></li></ul></div>
 <form id="request" data-key="${E(FORM_KEY)}" novalidate>
 <label>Your name<input id="f-name" autocomplete="name" required maxlength="60"></label>
 <label>Business name<input id="f-company" autocomplete="organization" required maxlength="70"></label>
@@ -88,14 +89,14 @@ const pages=[
  body:inner(NAMES.crm,'See who needs a reply before they call someone else','I set up GoHighLevel around the way your team works, from the first question to the finished job.','Plan my setup','crm')+`<main id="content"><div class="sky"><div class="wrap">${demo}</div></div>${points([['Questions','The form updates a contact, tags the service and alerts the person who should reply.'],['Quote requests','Your team gets a task to price the job. After the quote goes out, reminders follow the schedule we agreed until the customer responds.'],['Bookings','Booked customers skip sales reminders and get appointment details with a way to reschedule.']])}<section class="dark band"><div class="wrap"><div class="lead"><h2>When messages stop</h2></div>${rules}</div></section>${ask(299,'What we agree first','Pipeline stages, channels and who takes over when. Then we test with sample contacts. GoHighLevel subscriptions and messaging charges are separate.','crm','Plan my setup')}</main>`},
 {path:'about/',title:'About Shayan & Elevorvia Technologies | Websites & CRM',desc:'Meet Shayan and learn how Elevorvia connects local service websites, customer inquiries and GoHighLevel workflows.',type:'AboutPage',
  body:inner('About','I’m Shayan. I build it, and I answer your messages.','I’m a software developer. Elevorvia is how I help local service businesses handle everything between a first question and a finished job.','Tell me about your business','')+`<main id="content">${points([['I start with a real request','Walk me through a recent one. Where did it arrive, who replied, and how did you know the job was finished? That shows us what to improve.'],['I keep what works','If your website already brings in leads, we can leave it alone and work on forms and follow-up. If you need a new one, each button is planned with its place in the CRM.'],['I test before handover','We follow sample requests from your website to your team, including what happens when a customer replies or changes an appointment.']])}</main>`},
-{path:'contact/',title:'Contact Shayan | Elevorvia Technologies',desc:'Discuss a local service website, improvements to an existing site or GoHighLevel CRM setup with Shayan. Call, text or connect on LinkedIn.',type:'ContactPage',
+{path:'contact/',title:'Contact Shayan | Elevorvia Technologies',desc:'Discuss a local service website, improvements to an existing site or GoHighLevel CRM setup with Shayan. Call, text, email or connect on LinkedIn.',type:'ContactPage',
  body:`<header class="sky">${nav('../','')}</header><main id="content">${contact('../','h1')}</main>`},
 {path:'404',title:'Page not found | Elevorvia',desc:'Page not found.',
  body:`<header class="sky">${nav(SITE,'')}<div class="wrap top solo"><div><h1>That page isn’t here.</h1><p>The link may be old. Everything is reachable from the home page.</p><a class="btn" href="${SITE}">Go to the home page</a></div></div></header><main id="content"></main>`}
 ];
 for(const p of pages){
  const lost=p.path==='404',r=lost?SITE:p.path?'../':'',url=SITE+p.path,org={'@id':SITE+'#organization'};
- const graph=[{'@type':'Organization',...org,name:'Elevorvia Technologies',url:SITE,logo:SITE+'logo.png',telephone:'+19452934722',founder:{'@type':'Person',name:'Muhammad Shayan Khan',url:LINKEDIN}},{'@type':'WebSite','@id':SITE+'#website',url:SITE,name:'Elevorvia Technologies',publisher:org},
+ const graph=[{'@type':'Organization',...org,name:'Elevorvia Technologies',url:SITE,logo:SITE+'logo.png',telephone:'+19452934722',email:EMAIL,founder:{'@type':'Person',name:'Muhammad Shayan Khan',url:LINKEDIN}},{'@type':'WebSite','@id':SITE+'#website',url:SITE,name:'Elevorvia Technologies',publisher:org},
  {'@type':p.type||'WebPage',url,name:p.title,description:p.desc,isPartOf:{'@id':SITE+'#website'},...(p.service&&{mainEntity:{'@type':'Service',name:p.service[0],provider:org,offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:p.service[1],priceCurrency:'USD'}}}})}];
  let html=`<!doctype html>
 <html lang="en"><head>
