@@ -130,9 +130,18 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:16px}
 input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 12px;border:1.5px solid #6b7b90;border-radius:5px;background:#fff;font-size:16px;font-weight:500}
 .say select{display:inline-block;width:auto;margin:0;font:inherit;background-color:transparent}
 textarea{resize:vertical;min-height:112px}
-form .fine{margin:0 0 16px;font-size:14px}
-form [role=status]{font-weight:700;font-size:15px}
-form [role=status]:not(:empty){margin-top:16px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{padding:0;font-weight:700;font-size:15px;margin-bottom:4px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-weight:500;font-size:16px;cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--deep)}
+.hp{position:absolute;left:-9999px}
+[aria-invalid]{border-color:#b3261e}
+.err{color:#b3261e;font-weight:700;font-size:15px}
+.err:not(:empty){margin-bottom:14px}
+.out{margin-top:20px;padding-top:18px;border-top:1.5px solid var(--line);font-size:16px}
+.out:focus{outline:0}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:12px 0 16px}
+#copied:not(:empty){margin-top:12px;font-weight:700;font-size:15px}
 
 /* inner pages */
 .top{display:grid;grid-template-columns:1.25fr 1fr;gap:36px 6%;align-items:center;padding-block:clamp(32px,5vw,72px)}

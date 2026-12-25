@@ -3,7 +3,10 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const SITE='https://elevorvia.com/'; // also set in CNAME, robots.txt and sitemap.xml
-const FORM_ENDPOINT=''; // paste a form or webhook URL here to receive requests directly
+// Requests go to shayan@elevorvia.com through Web3Forms. Get a free key at https://web3forms.com
+// (enter that address and they email the key), paste it here, then run the build.
+// While this is empty the form prepares a message to copy or text instead. The key is safe to publish.
+const FORM_KEY='';
 // Service names used in the menu, footer, price sheet and form.
 const NAMES={website:'Website Built to Book',fixes:'Website Back on Track',crm:'Follow-up on Autopilot'};
 const TAGLINE='Elevating local businesses, one booked job at a time.';
@@ -13,6 +16,7 @@ const ver=f=>f+'?v='+createHash('md5').update(readFileSync(f)).digest('hex').sli
 const demoJS=readFileSync('site.js','utf8').split('// --- browser')[0];
 const D=new Function(demoJS+';return{TRADES,ROUTES,flow,chatHTML,lanesHTML}')();
 const E=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const LINKEDIN='https://www.linkedin.com/in/msk2k1/';
 const TEL='<a class="tel" href="tel:+19452934722">+1 (945) 293-4722</a>';
 const logo=(mark,word)=>`<svg viewBox="0 0 1050 230" aria-hidden="true"><path fill="${mark}" d="M0 84L39 45H123L168 0H265L262 10L232 41H184L139 87H49V113H264L219 158H49V184H265L221 228H0Z"/><g fill="${word}" font-family="Manrope,Arial,sans-serif"><text x="310" y="142" textLength="725" lengthAdjust="spacingAndGlyphs" font-size="162" font-weight="800" letter-spacing="-6">Elevorvia</text><text x="322" y="207" textLength="657" lengthAdjust="spacingAndGlyphs" font-size="45" font-weight="700" letter-spacing="22">TECHNOLOGIES</text></g></svg>`;
 
@@ -31,16 +35,21 @@ const demo=`<section class="demo" id="demo" aria-label="Example of a customer re
 <div class="ctl"><button class="btn plain" id="back">Back</button><button class="btn" id="next">${first[3].go}</button></div></div></div>
 <p class="note">Example conversation with made-up customers and prices. Your messages and timing are set up around how you work.</p></section>`;
 
-const services=[['both','Website and follow-up together'],['website','Website Built to Book'],['fixes',NAMES.fixes],['crm',NAMES.crm+' (GoHighLevel)']];
-const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<a href="https://www.linkedin.com/in/msk2k1/">Message me on LinkedIn</a></div>
-<form id="request" data-endpoint="${E(FORM_ENDPOINT)}">
-<label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="60" pattern=".*\\S.*"></label>
-<label>Business name (optional)<input id="f-company" name="company" autocomplete="organization" maxlength="70"></label>
-<label>Phone or email for my reply<input id="f-reply" name="reply" required maxlength="90" pattern=".*\\S.*"></label>
-<label>What do you need?<select id="f-service" name="service">${services.map(([k,t])=>`<option data-key="${k}">${t}</option>`).join('')}</select></label>
-<label>What’s happening now?<textarea id="f-message" name="message" rows="4" required maxlength="450" placeholder="We get quote requests by email and forget to follow up."></textarea></label>
-<p class="fine" id="how">This opens a text to +1 (945) 293-4722 with your message filled in. On a computer, copy it instead.</p>
-<div class="btns"><button class="btn" id="send">Open as a text</button><button class="btn plain" type="button" id="copy">Copy message</button></div><div role="status"></div>
+const services=[['website',NAMES.website],['fixes',NAMES.fixes],['crm',NAMES.crm+' (GoHighLevel)']];
+const contact=(r,h)=>`<section class="dark band" id="contact"><div class="wrap talk"><div><${h}>Tell me where requests get stuck.</${h}><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p>${TEL}<a href="${LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
+<form id="request" data-key="${E(FORM_KEY)}" novalidate>
+<label>Your name<input id="f-name" autocomplete="name" required maxlength="60"></label>
+<label>Business name<input id="f-company" autocomplete="organization" required maxlength="70"></label>
+<label>Email<input id="f-email" type="email" autocomplete="email" required maxlength="90"></label>
+<label>Phone (optional)<input id="f-phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>Current website (optional)<input id="f-site" inputmode="url" maxlength="120" placeholder="yourbusiness.com"></label>
+<fieldset><legend>What do you need?</legend>${services.map(([k,t])=>`<label class="chk"><input type="checkbox" value="${t}" data-service="${k}">${t}</label>`).join('')}</fieldset>
+<label>Anything else I should know? (optional)<textarea id="f-message" rows="4" maxlength="1000" placeholder="We get quote requests by email and forget to follow up."></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" id="send">${FORM_KEY?'Send my details':'Prepare my message'}</button>
+<div class="out" id="sent" tabindex="-1" hidden><b>Thanks, I’ve got your details.</b><p>I’ll reply by email. Need me sooner? Call or text +1 (945) 293-4722.</p></div>
+<div class="out" id="draft" tabindex="-1" hidden><b id="why"></b><pre id="msg"></pre><div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn plain" id="sms" href="sms:+19452934722">Open as a text</a></div><p id="copied" role="status"></p></div>
 <noscript><p>The form needs JavaScript. Please call or text the number on this page.</p></noscript></form></div></section>`;
 
 const row=(name,text,ticks,price,href,link)=>`<li><div><h3>${name}</h3><p>${text}</p></div><ul class="ticks">${ticks.map(t=>`<li>${t}</li>`).join('')}</ul><div class="cost"><small>from</small><span class="price">$${price}</span><a href="${href}">${link}</a></div></li>`;
@@ -86,7 +95,7 @@ const pages=[
 ];
 for(const p of pages){
  const lost=p.path==='404',r=lost?SITE:p.path?'../':'',url=SITE+p.path,org={'@id':SITE+'#organization'};
- const graph=[{'@type':'Organization',...org,name:'Elevorvia Technologies',url:SITE,logo:SITE+'logo.png',telephone:'+19452934722',founder:{'@type':'Person',name:'Muhammad Shayan Khan',url:'https://www.linkedin.com/in/msk2k1/'}},{'@type':'WebSite','@id':SITE+'#website',url:SITE,name:'Elevorvia Technologies',publisher:org},
+ const graph=[{'@type':'Organization',...org,name:'Elevorvia Technologies',url:SITE,logo:SITE+'logo.png',telephone:'+19452934722',founder:{'@type':'Person',name:'Muhammad Shayan Khan',url:LINKEDIN}},{'@type':'WebSite','@id':SITE+'#website',url:SITE,name:'Elevorvia Technologies',publisher:org},
  {'@type':p.type||'WebPage',url,name:p.title,description:p.desc,isPartOf:{'@id':SITE+'#website'},...(p.service&&{mainEntity:{'@type':'Service',name:p.service[0],provider:org,offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:p.service[1],priceCurrency:'USD'}}}})}];
  let html=`<!doctype html>
 <html lang="en"><head>

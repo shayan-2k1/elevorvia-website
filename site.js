@@ -64,32 +64,45 @@ function lanesHTML(trade,lane){
 
  const form=$('#request');
  if(form){
-  const f=form.elements,say=t=>$('[role=status]',form).textContent=t,url=form.dataset.endpoint;
-  const pick=k=>{if(k&&[...f.service.options].some(o=>o.dataset.key===k))f.service.value=[...f.service.options].find(o=>o.dataset.key===k).value};
+  const id=k=>$('#'+k,form),val=k=>id(k).value.trim(),key=form.dataset.key,send=id('send'),label=send.textContent;
+  const boxes=[...form.querySelectorAll('[data-service]')];
+  // Links such as contact/#crm, and data-pick buttons, tick the matching service.
+  const pick=k=>{const want=k==='both'?['website','crm']:[k];if(boxes.some(b=>want.includes(b.dataset.service)))boxes.forEach(b=>b.checked=want.includes(b.dataset.service))};
   pick(location.hash.slice(1));
   addEventListener('hashchange',()=>pick(location.hash.slice(1)));
   document.addEventListener('click',e=>pick(e.target.closest('[data-pick]')?.dataset.pick));
-  const draft=()=>`Hi Shayan, this is ${f.name.value.trim()}${f.company.value.trim()?' from '+f.company.value.trim():''}. I’m interested in: ${f.service.value}.\n${f.message.value.trim()}\nReply to: ${f.reply.value.trim()}`;
-  if(url){$('#send').textContent='Send request';$('#how').textContent='Shayan replies to the phone number or email you give here.'}
+  const show=el=>{el.hidden=false;el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})};
+  const fail=(k,t)=>{id('err').textContent=t;id(k).setAttribute('aria-invalid','true');id(k).focus()};
   form.onsubmit=async e=>{
    e.preventDefault();
-   if(url){
-    $('#send').disabled=true;say('Sending…');
-    try{
-     const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
-     if(!r.ok)throw 0;
-     form.reset();say('Request sent. Shayan will reply to you directly.');
-    }catch{say('That didn’t send. Copy the message and text it to +1 (945) 293-4722.')}
-    $('#send').disabled=false;return;
-   }
-   say('If your messaging app didn’t open, copy the message instead.');
-   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-   location.href='sms:+19452934722'+(ios?'&':'?')+'body='+encodeURIComponent(draft());
+   if(id('botcheck').checked||send.disabled)return;
+   id('err').textContent=id('copied').textContent='';id('sent').hidden=id('draft').hidden=true;
+   form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+   const name=val('f-name'),business=val('f-company'),email=val('f-email'),phone=val('f-phone'),website=val('f-site'),message=val('f-message');
+   if(!name)return fail('f-name','Add your name.');
+   if(!business)return fail('f-company','Add your business name.');
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return fail('f-email','Add an email address I can reply to.');
+   const wants=boxes.filter(b=>b.checked).map(b=>b.value).join(', ')||'Not sure yet';
+   const text=`Hi Shayan, this is ${name} from ${business}.\nEmail: ${email}${phone?'\nPhone: '+phone:''}${website?'\nWebsite: '+website:''}\nInterested in: ${wants}${message?'\n\n'+message:''}`;
+   const draft=why=>{
+    id('why').textContent=why;id('msg').textContent=text;
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    id('sms').href='sms:+19452934722'+(ios?'&':'?')+'body='+encodeURIComponent(text);show(id('draft'));
+   };
+   if(!key)return draft('Your message is ready. Copy it, or send it as a text.');
+   send.disabled=true;send.textContent='Sending…';
+   try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({access_key:key,from_name:'Elevorvia website',subject:'New enquiry: '+business,replyto:email,name,email,business,phone:phone||'—',website:website||'—',interested_in:wants,message:message||'—'})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw 0;
+    form.reset();show(id('sent'));
+   }catch{draft('That didn’t send. Copy the message below, or send it as a text.')}
+   send.disabled=false;send.textContent=label;
   };
-  $('#copy').onclick=async()=>{
-   if(!form.reportValidity())return;
-   try{await navigator.clipboard.writeText(draft());say('Message copied. Paste it into a text or LinkedIn message.')}
-   catch{say('Copying is blocked here. Call or text +1 (945) 293-4722.')}
+  id('copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(id('msg').textContent);id('copied').textContent='Copied. Paste it into a text or LinkedIn message.'}
+   catch{id('copied').textContent='Copying is blocked here. Select the text above and copy it.'}
   };
  }
 }

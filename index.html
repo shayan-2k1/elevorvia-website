@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preload" as="font" type="font/woff2" href="barlow.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="manrope.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6882f0cd">
+<link rel="stylesheet" href="styles.css?v=b645a64e">
 <link rel="canonical" href="https://elevorvia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elevorvia Technologies">
@@ -42,16 +42,21 @@
 <section class="dark band"><div class="wrap"><div class="lead"><h2>Follow-up that knows when to stop</h2><p>Nobody wants a “just checking in” text after they’ve already booked. Every message has a reason to end.</p></div><dl class="rules"><div><dt>A customer replies</dt><dd>Automatic messages pause so a person can take over the conversation.</dd></div><div><dt>They book</dt><dd>Sales reminders end. Appointment details and a reschedule link take their place.</dd></div><div><dt>They opt out</dt><dd>Marketing messages stop.</dd></div><div><dt>The job is finished</dt><dd>Your team marks it complete, and any remaining reminders are cancelled.</dd></div></dl></div></section>
 <section class="band wrap"><h2>How we’d work together</h2><ol class="steps"><li><h3>Show me a real request</h3><p>Walk me through a recent one. Where did it arrive, who replied, and how did you know the job was finished?</p></li><li><h3>Agree the scope and price</h3><p>We keep what already works and list what needs to change. You approve the total first.</p></li><li><h3>Test it before handover</h3><p>We send sample requests from your website to your team, including replies and changed appointments.</p></li></ol></section>
 <section class="band wrap" style="padding-top:0"><div class="faq"><h2>Before you ask</h2><div><details><summary>Do I need GoHighLevel already?</summary><p>No. I can set it up from the start. You pay the subscription and messaging fees to the provider, separate from my setup price.</p></details><details><summary>Can I keep my current website?</summary><p>Yes. If it already brings in leads, we can fix the weak spots or connect its existing forms to GoHighLevel.</p></details><details><summary>Will my customers have to create an account?</summary><p>No. They can ask a question, request a price or book a time without logging in.</p></details><details><summary>Can you get me to the top of Google?</summary><p>I fix technical problems that hold a site back, but nobody can honestly guarantee a ranking.</p></details><details><summary>Who does the work?</summary><p>I do. I’m Shayan, a software developer, and I’m the person you’ll talk to throughout.</p></details></div></div></section>
-<section class="dark band" id="contact"><div class="wrap talk"><div><h2>Tell me where requests get stuck.</h2><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p><a class="tel" href="tel:+19452934722">+1 (945) 293-4722</a><a href="https://www.linkedin.com/in/msk2k1/">Message me on LinkedIn</a></div>
-<form id="request" data-endpoint="">
-<label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="60" pattern=".*\S.*"></label>
-<label>Business name (optional)<input id="f-company" name="company" autocomplete="organization" maxlength="70"></label>
-<label>Phone or email for my reply<input id="f-reply" name="reply" required maxlength="90" pattern=".*\S.*"></label>
-<label>What do you need?<select id="f-service" name="service"><option data-key="both">Website and follow-up together</option><option data-key="website">Website Built to Book</option><option data-key="fixes">Website Back on Track</option><option data-key="crm">Follow-up on Autopilot (GoHighLevel)</option></select></label>
-<label>What’s happening now?<textarea id="f-message" name="message" rows="4" required maxlength="450" placeholder="We get quote requests by email and forget to follow up."></textarea></label>
-<p class="fine" id="how">This opens a text to +1 (945) 293-4722 with your message filled in. On a computer, copy it instead.</p>
-<div class="btns"><button class="btn" id="send">Open as a text</button><button class="btn plain" type="button" id="copy">Copy message</button></div><div role="status"></div>
+<section class="dark band" id="contact"><div class="wrap talk"><div><h2>Tell me where requests get stuck.</h2><p class="intro">Say what your business does, what you use today and what you want to improve. You’ll talk to me, Shayan, not a sales team.</p><a class="tel" href="tel:+19452934722">+1 (945) 293-4722</a><a href="https://www.linkedin.com/in/msk2k1/" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
+<form id="request" data-key="" novalidate>
+<label>Your name<input id="f-name" autocomplete="name" required maxlength="60"></label>
+<label>Business name<input id="f-company" autocomplete="organization" required maxlength="70"></label>
+<label>Email<input id="f-email" type="email" autocomplete="email" required maxlength="90"></label>
+<label>Phone (optional)<input id="f-phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>Current website (optional)<input id="f-site" inputmode="url" maxlength="120" placeholder="yourbusiness.com"></label>
+<fieldset><legend>What do you need?</legend><label class="chk"><input type="checkbox" value="Website Built to Book" data-service="website">Website Built to Book</label><label class="chk"><input type="checkbox" value="Website Back on Track" data-service="fixes">Website Back on Track</label><label class="chk"><input type="checkbox" value="Follow-up on Autopilot (GoHighLevel)" data-service="crm">Follow-up on Autopilot (GoHighLevel)</label></fieldset>
+<label>Anything else I should know? (optional)<textarea id="f-message" rows="4" maxlength="1000" placeholder="We get quote requests by email and forget to follow up."></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" id="send">Prepare my message</button>
+<div class="out" id="sent" tabindex="-1" hidden><b>Thanks, I’ve got your details.</b><p>I’ll reply by email. Need me sooner? Call or text +1 (945) 293-4722.</p></div>
+<div class="out" id="draft" tabindex="-1" hidden><b id="why"></b><pre id="msg"></pre><div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn plain" id="sms" href="sms:+19452934722">Open as a text</a></div><p id="copied" role="status"></p></div>
 <noscript><p>The form needs JavaScript. Please call or text the number on this page.</p></noscript></form></div></section></main>
 <footer class="dark"><div class="wrap foot"><ul><li><a href="./">Home</a></li><li><a href="website-development/">Website Built to Book</a></li><li><a href="website-optimization/">Website Back on Track</a></li><li><a href="crm-marketing-automation/">Follow-up on Autopilot</a></li><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li></ul><p>Elevorvia Technologies: Elevating local businesses, one booked job at a time.</p></div></footer>
-<script defer src="site.js?v=1a8d7598"></script>
+<script defer src="site.js?v=14cdeca4"></script>
 </body></html>
