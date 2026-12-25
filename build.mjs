@@ -10,6 +10,7 @@ const FORM_KEY='dd5a43a1-2aa5-4e29-825e-1fd2ff7a8aa1';
 // Service names used in the menu, footer, price sheet and form.
 const NAMES={website:'Website Built to Book',fixes:'Website Back on Track',crm:'Follow-up on Autopilot'};
 const TAGLINE='Elevating local businesses, one booked job at a time.';
+const START_TRADE='roofing'; // which trade the demo opens on
 const OUT=process.argv[2]||'.',PREVIEW=!!process.argv[2];
 // Changes whenever the file changes, so returning visitors never get an old saved copy.
 const ver=f=>f+'?v='+createHash('md5').update(readFileSync(f)).digest('hex').slice(0,8);
@@ -27,11 +28,11 @@ const nav=(r,cur)=>{const a=(h,t)=>`<li><a href="${h}"${cur===t?' aria-current="
 const foot=r=>`<footer class="dark"><div class="wrap foot"><ul>${[['','Home'],['website-development/',NAMES.website],['website-optimization/',NAMES.fixes],['crm-marketing-automation/',NAMES.crm],['about/','About'],['contact/','Contact']].map(([h,t])=>`<li><a href="${r+h||'./'}">${t}</a></li>`).join('')}</ul><p>Elevorvia Technologies: ${TAGLINE}</p></div></footer>`;
 
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.name||v}</option>`).join('');
-const first=D.flow('cleaning','price');
+const first=D.flow(START_TRADE,'price');
 const demo=`<section class="demo" id="demo" aria-label="Example of a customer request">
-<div class="say"><span>A</span><select id="trade" aria-label="Type of business">${opt(D.TRADES)}</select><span>customer</span><select id="route" aria-label="What the customer does">${opt(D.ROUTES)}</select></div>
+<div class="say"><span>A</span><select id="trade" aria-label="Type of business">${opt(D.TRADES,START_TRADE)}</select><span>customer</span><select id="route" aria-label="What the customer does">${opt(D.ROUTES)}</select></div>
 <div class="play"><div><h2>What Sarah sees</h2><div class="phone"><header>Your business</header><ol class="chat" tabindex="0" aria-label="Messages">${D.chatHTML(first,2)}</ol></div></div>
-<div class="right"><h2>What you see in GoHighLevel</h2><ol class="lanes">${D.lanesHTML('cleaning',first[2].lane)}</ol>
+<div class="right"><h2>What you see in GoHighLevel</h2><ol class="lanes">${D.lanesHTML(START_TRADE,first[2].lane)}</ol>
 <p class="log" aria-live="polite">${first[2].log}</p>
 <div class="ctl"><button class="btn plain" id="back">Back</button><button class="btn" id="next">${first[3].go}</button></div></div></div>
 <p class="note">Example conversation with made-up customers and prices. Your messages and timing are set up around how you work.</p></section>`;
