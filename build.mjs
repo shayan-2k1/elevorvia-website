@@ -2,7 +2,7 @@
 // Edit text here, styles in styles.css, behaviour in site.js.
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
-const SITE='https://shayan-2k1.github.io/elevorvia-website/'; // change this when you add a custom domain
+const SITE='https://elevorvia.com/'; // also set in CNAME, robots.txt and sitemap.xml
 const FORM_ENDPOINT=''; // paste a form or webhook URL here to receive requests directly
 // Service names used in the menu, footer, price sheet and form.
 const NAMES={website:'Website Built to Book',fixes:'Website Back on Track',crm:'Follow-up on Autopilot'};
