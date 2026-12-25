@@ -6,7 +6,7 @@ const SITE='https://elevorvia.com/'; // also set in CNAME, robots.txt and sitema
 // Requests go to shayan@elevorvia.com through Web3Forms. Get a free key at https://web3forms.com
 // (enter that address and they email the key), paste it here, then run the build.
 // While this is empty the form prepares a message to copy or text instead. The key is safe to publish.
-const FORM_KEY='';
+const FORM_KEY='dd5a43a1-2aa5-4e29-825e-1fd2ff7a8aa1';
 // Service names used in the menu, footer, price sheet and form.
 const NAMES={website:'Website Built to Book',fixes:'Website Back on Track',crm:'Follow-up on Autopilot'};
 const TAGLINE='Elevating local businesses, one booked job at a time.';
